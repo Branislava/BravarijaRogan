@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#1b1d20;color:#ebeae6;font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#ebeae6;text-decoration:none}
+a:hover{color:oklch(0.8 0.13 80)}
+*{box-sizing:border-box}
+</style>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:20;background:rgba(27,29,32,0.96);border-bottom:1px solid #3a3d42">
+  <div style="max-width:1280px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <a href="#top" style="font:700 22px 'Barlow Condensed',sans-serif;letter-spacing:0.06em;text-transform:uppercase">Bravarija Rogan</a>
+    <nav style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.06em">
+      <a href="#usluge">{{ t.navServices }}</a>
+      <a href="#galerija">{{ t.navGallery }}</a>
+      <a href="#kontakt">{{ t.navContact }}</a>
+      <div style="display:flex;gap:4px;align-items:center">
+        <button onClick="{{ setSr }}" style="background:transparent;border:0;padding:6px 6px;font:500 13px 'JetBrains Mono',monospace;cursor:pointer;color:{{ srFg }};border-bottom:2px solid {{ srLine }}">SR</button>
+        <span style="color:#5a5e64">/</span>
+        <button onClick="{{ setEn }}" style="background:transparent;border:0;padding:6px 6px;font:500 13px 'JetBrains Mono',monospace;cursor:pointer;color:{{ enFg }};border-bottom:2px solid {{ enLine }}">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section id="top" style="max-width:1280px;margin:0 auto;padding:64px 28px 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;align-items:center">
+  <div style="display:flex;flex-direction:column;gap:24px">
+    <span style="font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.1em;color:oklch(0.8 0.13 80)">{{ t.tag }}</span>
+    <h1 style="margin:0;font:700 clamp(64px,10vw,140px)/0.88 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-0.01em">Bravarija<br>Rogan</h1>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px">
+      <a href="tel:+381601405444" style="background:oklch(0.8 0.13 80);color:#1b1d20;padding:16px 26px;font:700 22px 'Barlow Condensed',sans-serif;letter-spacing:0.04em" style-hover="background:#ebeae6;color:#1b1d20">060 140 5444</a>
+      <a href="mailto:dusanrogan1972@gmail.com" style="border:1px solid #5a5e64;padding:16px 22px;font:500 16px Barlow,sans-serif" style-hover="border-color:#ebeae6">dusanrogan1972@gmail.com</a>
+    </div>
+  </div>
+  <img src="uploads/logo.jpg" alt="Bravarija Rogan" style="width:100%;max-width:440px;justify-self:center;filter:invert(1);mix-blend-mode:screen;opacity:0.92">
+</section>
+
+<section id="usluge" style="max-width:1280px;margin:0 auto;padding:28px 28px 56px;display:flex;flex-direction:column;gap:18px;border-top:1px solid #3a3d42;border-bottom:1px solid #3a3d42">
+  <span style="font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.1em;color:#9a9da2">{{ t.weMake }}</span>
+  <div style="display:flex;flex-wrap:wrap;gap:16px">
+    <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+      <span style="padding:14px 24px;border:1px solid #3a3d42;border-radius:999px;font:500 21px Barlow,sans-serif;white-space:nowrap">{{ s }}</span>
+    </sc-for>
+  </div>
+</section>
+
+<section id="galerija" style="background:#232529;border-top:1px solid #3a3d42;border-bottom:1px solid #3a3d42">
+  <div style="max-width:1280px;margin:0 auto;padding:72px 28px 88px;display:flex;flex-direction:column;gap:56px">
+    <h2 style="margin:0;font:700 clamp(48px,7vw,88px)/0.9 'Barlow Condensed',sans-serif;text-transform:uppercase">{{ t.navGallery }}</h2>
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;align-items:baseline;gap:16px;padding-bottom:12px;border-bottom:1px solid #3a3d42">
+          <span style="font:500 12px 'JetBrains Mono',monospace;color:oklch(0.8 0.13 80)">{{ g.n }}</span>
+          <h3 style="margin:0;font:700 32px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;flex:1">{{ g.label }}</h3>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px">
+          <sc-for list="{{ g.items }}" as="p" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;background:#1b1d20">
+              <div style="aspect-ratio:4/3;position:relative">
+                <image-slot id="{{ p.cover }}" shape="rect" placeholder="{{ p.ph }}" src="{{ p.src }}"></image-slot>
+              </div>
+              <button onClick="{{ p.open }}" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:0;background:transparent;color:#ebeae6;cursor:pointer;font:500 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.06em" style-hover="color:oklch(0.8 0.13 80)">
+                <span>{{ p.count }}</span><span>→</span>
+              </button>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="kontakt" style="max-width:1280px;margin:0 auto;padding:80px 28px 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:56px">
+  <div style="display:flex;flex-direction:column;gap:22px">
+    <h2 style="margin:0;font:700 clamp(48px,7vw,88px)/0.9 'Barlow Condensed',sans-serif;text-transform:uppercase">{{ t.navContact }}</h2>
+    <a href="tel:+381601405444" style="font:700 clamp(40px,5vw,60px)/1 'Barlow Condensed',sans-serif;color:oklch(0.8 0.13 80)" style-hover="color:#ebeae6">060 140 5444</a>
+    <a href="mailto:dusanrogan1972@gmail.com" style="font-size:19px">dusanrogan1972@gmail.com</a>
+    <div style="font-size:18px;line-height:1.5;color:#c9c8c3">Fruškogorska 11<br>26101 Pančevo, {{ t.country }}</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+      <a href="https://www.youtube.com/@bravarijarogan013" target="_blank" style="border:1px solid #5a5e64;padding:10px 16px;font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase" style-hover="border-color:oklch(0.8 0.13 80)">YouTube ↗</a>
+      <a href="https://www.instagram.com/bravarijarogan013" target="_blank" style="border:1px solid #5a5e64;padding:10px 16px;font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase" style-hover="border-color:oklch(0.8 0.13 80)">Instagram ↗</a>
+      <a href="https://www.facebook.com/bravarijarogan013profil" target="_blank" style="border:1px solid #5a5e64;padding:10px 16px;font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase" style-hover="border-color:oklch(0.8 0.13 80)">Facebook ↗</a>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-self:end;border-top:1px solid #3a3d42">
+    <sc-for list="{{ company }}" as="c" hint-placeholder-count="7">
+      <div style="display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid #3a3d42">
+        <span style="font:400 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;color:#9a9da2;padding-top:3px">{{ c.k }}</span>
+        <span style="font-size:14px;line-height:1.4">{{ c.v }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<footer style="border-top:1px solid #3a3d42">
+  <div style="max-width:1280px;margin:0 auto;padding:20px 28px;font:400 12px 'JetBrains Mono',monospace;color:#9a9da2">© 2026 Bravarija Rogan · Pančevo</div>
+</footer>
+
+<sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:100;background:rgba(14,15,17,0.96);display:flex;flex-direction:column;padding:20px;gap:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+      <span style="font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.06em">{{ lbTitle }} — {{ lbCounter }}</span>
+      <button onClick="{{ close }}" style="background:transparent;color:#ebeae6;border:1px solid #5a5e64;width:44px;height:44px;font-size:22px;cursor:pointer">×</button>
+    </div>
+    <div style="flex:1;min-height:0;display:flex;align-items:center;gap:16px">
+      <button onClick="{{ prev }}" style="background:transparent;color:#ebeae6;border:1px solid #5a5e64;width:52px;height:52px;font-size:22px;cursor:pointer;flex:none">←</button>
+      <div style="flex:1;height:100%;position:relative">
+        <sc-for list="{{ lbPhotos }}" as="ph" hint-placeholder-count="1">
+          <div style="position:absolute;inset:0;display:{{ ph.display }}">
+            <image-slot id="{{ ph.id }}" shape="rect" fit="contain" placeholder="{{ ph.ph }}" src="{{ ph.src }}"></image-slot>
+          </div>
+        </sc-for>
+      </div>
+      <button onClick="{{ next }}" style="background:transparent;color:#ebeae6;border:1px solid #5a5e64;width:52px;height:52px;font-size:22px;cursor:pointer;flex:none">→</button>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const T = {
+  sr: { navServices: 'Usluge', navGallery: 'Galerija', navContact: 'Kontakt', weMake: 'Izrađujemo', country: 'Srbija', tag: 'Bravarske usluge · Pančevo',
+    photos: n => n === 1 ? '1 fotografija' : `${n} fotografije`,
+    services: ['Kapije', 'Ograde', 'Rešetke', 'Rukohvate', 'Zatvaramo terase', 'Sve vrste bravarskih radova'],
+    cats: ['Gelenderi i rukohvati', 'Nadstrešnice', 'Ograde i kapije', 'Ostalo'],
+    keys: ['Naziv', 'Adresa', 'PIB', 'Matični broj', 'Delatnost', 'Tekući račun', 'Banka'],
+    act: '2512 – Proizvodnja metalnih vrata i prozora' },
+  en: { navServices: 'Services', navGallery: 'Gallery', navContact: 'Contact', weMake: 'We make', country: 'Serbia', tag: 'Metalworking services · Pančevo',
+    photos: n => n === 1 ? '1 photo' : `${n} photos`,
+    services: ['Gates', 'Fences', 'Window grilles', 'Handrails', 'Terrace enclosures', 'All kinds of metalwork'],
+    cats: ['Railings & handrails', 'Canopies', 'Fences & gates', 'Other'],
+    keys: ['Company name', 'Address', 'Tax ID (PIB)', 'Reg. no. (MB)', 'Activity', 'Bank account', 'Bank'],
+    act: '2512 – Manufacture of metal doors and windows' }
+};
+const PROJECTS = [
+  { id: "c0-0", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/a1.jpg", "assets/gelenderi%20i%20rukohvati/a2.jpg", "assets/gelenderi%20i%20rukohvati/a3.jpg"] },
+  { id: "c0-1", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/b1.jpg", "assets/gelenderi%20i%20rukohvati/b2.jpg", "assets/gelenderi%20i%20rukohvati/b3.jpg"] },
+  { id: "c0-2", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/c1.jpg", "assets/gelenderi%20i%20rukohvati/c2.jpg", "assets/gelenderi%20i%20rukohvati/c4.jpg"] },
+  { id: "c0-3", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/d1.jpg", "assets/gelenderi%20i%20rukohvati/d2.jpg"] },
+  { id: "c0-4", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/e1.jpg", "assets/gelenderi%20i%20rukohvati/e2.jpg", "assets/gelenderi%20i%20rukohvati/e3.jpg"] },
+  { id: "c0-5", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/f1.jpg", "assets/gelenderi%20i%20rukohvati/f2.jpg"] },
+  { id: "c0-6", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/g1.jpg"] },
+  { id: "c0-7", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/h1.jpg", "assets/gelenderi%20i%20rukohvati/h2.jpg"] },
+  { id: "c0-8", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/i1.jpg", "assets/gelenderi%20i%20rukohvati/i2.jpg"] },
+  { id: "c0-9", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/j1.jpg"] },
+  { id: "c0-10", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/k1.jpg"] },
+  { id: "c0-11", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/l1.jpg"] },
+  { id: "c0-12", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/m1.jpg", "assets/gelenderi%20i%20rukohvati/m2.jpg"] },
+  { id: "c0-13", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/n1.jpg", "assets/gelenderi%20i%20rukohvati/n2.jpg"] },
+  { id: "c0-14", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/o1.jpg"] },
+  { id: "c0-15", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/p1.jpg"] },
+  { id: "c0-16", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/r1.jpg", "assets/gelenderi%20i%20rukohvati/r2.jpg"] },
+  { id: "c0-17", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/s1.jpg", "assets/gelenderi%20i%20rukohvati/s2.jpg", "assets/gelenderi%20i%20rukohvati/s3.jpg", "assets/gelenderi%20i%20rukohvati/s4.jpg"] },
+  { id: "c0-18", cat: 0, files: ["assets/gelenderi%20i%20rukohvati/t1.jpg"] },
+  { id: "c1-0", cat: 1, files: ["assets/nadstresnice/b1.jpg", "assets/nadstresnice/b2.jpg"] },
+  { id: "c1-1", cat: 1, files: ["assets/nadstresnice/c1.jpg", "assets/nadstresnice/c2.jpg"] },
+  { id: "c1-2", cat: 1, files: ["assets/nadstresnice/d1.jpg"] },
+  { id: "c1-3", cat: 1, files: ["assets/nadstresnice/e1.jpg"] },
+  { id: "c1-4", cat: 1, files: ["assets/nadstresnice/f1.jpg", "assets/nadstresnice/f2.jpg"] },
+  { id: "c1-5", cat: 1, files: ["assets/nadstresnice/g1.jpg"] },
+  { id: "c1-6", cat: 1, files: ["assets/nadstresnice/h1.jpg"] },
+  { id: "c1-7", cat: 1, files: ["assets/nadstresnice/j1.jpg"] },
+  { id: "c1-8", cat: 1, files: ["assets/nadstresnice/k1.jpg"] },
+  { id: "c1-9", cat: 1, files: ["assets/nadstresnice/l1.jpg"] },
+  { id: "c1-10", cat: 1, files: ["assets/nadstresnice/m1.jpg", "assets/nadstresnice/m2.jpg"] },
+  { id: "c1-11", cat: 1, files: ["assets/nadstresnice/o1.jpg", "assets/nadstresnice/o2.jpg", "assets/nadstresnice/o4.jpg"] },
+  { id: "c1-12", cat: 1, files: ["assets/nadstresnice/p1.jpg", "assets/nadstresnice/p2.jpg"] },
+  { id: "c1-13", cat: 1, files: ["assets/nadstresnice/q1.jpg", "assets/nadstresnice/q2.jpg", "assets/nadstresnice/q3.jpg", "assets/nadstresnice/q4.jpg"] },
+  { id: "c1-14", cat: 1, files: ["assets/nadstresnice/469410920_122106017612657079_3254999350872257625_n.jpg"] },
+  { id: "c2-0", cat: 2, files: ["assets/ograde%20i%20kapije/a1.jpg", "assets/ograde%20i%20kapije/a2.jpg"] },
+  { id: "c2-1", cat: 2, files: ["assets/ograde%20i%20kapije/b1.jpg", "assets/ograde%20i%20kapije/b2.jpg"] },
+  { id: "c2-2", cat: 2, files: ["assets/ograde%20i%20kapije/c1.jpg"] },
+  { id: "c2-3", cat: 2, files: ["assets/ograde%20i%20kapije/e1.jpg"] },
+  { id: "c2-4", cat: 2, files: ["assets/ograde%20i%20kapije/f1.jpg"] },
+  { id: "c2-5", cat: 2, files: ["assets/ograde%20i%20kapije/g1.jpg"] },
+  { id: "c2-6", cat: 2, files: ["assets/ograde%20i%20kapije/h1.jpg"] },
+  { id: "c2-8", cat: 2, files: ["assets/ograde%20i%20kapije/j1.jpg"] },
+  { id: "c2-9", cat: 2, files: ["assets/ograde%20i%20kapije/k1.jpg"] },
+  { id: "c2-11", cat: 2, files: ["assets/ograde%20i%20kapije/m1.jpg", "assets/ograde%20i%20kapije/m2.jpg", "assets/ograde%20i%20kapije/m6.jpg"] },
+  { id: "c2-12", cat: 2, files: ["assets/ograde%20i%20kapije/n1.jpg"] },
+  { id: "c2-13", cat: 2, files: ["assets/ograde%20i%20kapije/o1.jpg"] },
+  { id: "c2-14", cat: 2, files: ["assets/ograde%20i%20kapije/p1.jpg", "assets/ograde%20i%20kapije/p2.jpg"] },
+  { id: "c2-15", cat: 2, files: ["assets/ograde%20i%20kapije/q1.jpg", "assets/ograde%20i%20kapije/q2.jpg"] },
+  { id: "c2-16", cat: 2, files: ["assets/ograde%20i%20kapije/r1.jpg", "assets/ograde%20i%20kapije/r2.jpg", "assets/ograde%20i%20kapije/r3.jpg"] },
+  { id: "c2-17", cat: 2, files: ["assets/ograde%20i%20kapije/s1.jpg"] },
+  { id: "c2-18", cat: 2, files: ["assets/ograde%20i%20kapije/t1.jpg", "assets/ograde%20i%20kapije/t2.jpg"] },
+  { id: "c2-19", cat: 2, files: ["assets/ograde%20i%20kapije/u1.jpg", "assets/ograde%20i%20kapije/u2.jpg", "assets/ograde%20i%20kapije/u3.jpg", "assets/ograde%20i%20kapije/u5.jpg"] },
+  { id: "c2-19b", cat: 2, files: ["assets/ograde%20i%20kapije/ai1.jpg"] },
+  { id: "c2-20", cat: 2, files: ["assets/ograde%20i%20kapije/v1.jpg"] },
+  { id: "c2-21", cat: 2, files: ["assets/ograde%20i%20kapije/w1.jpg", "assets/ograde%20i%20kapije/w2.jpg", "assets/ograde%20i%20kapije/w3.jpg"] },
+  { id: "c2-22", cat: 2, files: ["assets/ograde%20i%20kapije/x1.jpg", "assets/ograde%20i%20kapije/x2.jpg"] },
+  { id: "c2-23", cat: 2, files: ["assets/ograde%20i%20kapije/z1.jpg", "assets/ograde%20i%20kapije/z2.jpg"] },
+  { id: "c2-24", cat: 2, files: ["assets/ograde%20i%20kapije/aa1.jpg"] },
+  { id: "c2-25", cat: 2, files: ["assets/ograde%20i%20kapije/ab2.jpg"] },
+  { id: "c2-26", cat: 2, files: ["assets/ograde%20i%20kapije/ac1.jpg"] },
+  { id: "c2-27", cat: 2, files: ["assets/ograde%20i%20kapije/ad1.jpg", "assets/ograde%20i%20kapije/ad2.jpg"] },
+  { id: "c2-28", cat: 2, files: ["assets/ograde%20i%20kapije/ae1.jpg", "assets/ograde%20i%20kapije/ae2.jpg"] },
+  { id: "c2-29", cat: 2, files: ["assets/ograde%20i%20kapije/ag1.jpg"] },
+  { id: "c2-30", cat: 2, files: ["assets/ograde%20i%20kapije/ah2.jpg"] },
+  { id: "c2-31", cat: 2, files: ["assets/ograde%20i%20kapije/aj1.jpg"] },
+  { id: "c2-32", cat: 2, files: ["assets/ograde%20i%20kapije/ak1.jpg"] },
+  { id: "c2-33", cat: 2, files: ["assets/ograde%20i%20kapije/al1.jpg"] },
+  { id: "c2-34", cat: 2, files: ["assets/ograde%20i%20kapije/an1.jpg"] },
+  { id: "c2-35", cat: 2, files: ["assets/ograde%20i%20kapije/ao1.jpg"] },
+  { id: "c2-36", cat: 2, files: ["assets/ograde%20i%20kapije/ap1.jpg"] },
+  { id: "c2-37", cat: 2, files: ["assets/ograde%20i%20kapije/aq1.jpg"] },
+  { id: "c2-38", cat: 2, files: ["assets/ograde%20i%20kapije/ar1.jpg"] },
+  { id: "c2-39", cat: 2, files: ["assets/ograde%20i%20kapije/at1.jpg"] },
+  { id: "c2-40", cat: 2, files: ["assets/ograde%20i%20kapije/au1.jpg", "assets/ograde%20i%20kapije/au2.jpg"] },
+  { id: "c2-40b", cat: 2, files: ["assets/ograde%20i%20kapije/bb1.jpg", "assets/ograde%20i%20kapije/bb2.jpg"] },
+  { id: "c2-41", cat: 2, files: ["assets/ograde%20i%20kapije/ax1.jpg", "assets/ograde%20i%20kapije/ax2.jpg", "assets/ograde%20i%20kapije/ax3.jpg"] },
+  { id: "c2-41b", cat: 2, files: ["assets/ograde%20i%20kapije/y1.jpg", "assets/ograde%20i%20kapije/y2.jpg", "assets/ograde%20i%20kapije/y3.jpg"] },
+  { id: "c2-42", cat: 2, files: ["assets/ograde%20i%20kapije/az1.jpg", "assets/ograde%20i%20kapije/az2.jpg"] },
+  { id: "c2-43", cat: 2, files: ["assets/ograde%20i%20kapije/ba2.jpg"] },
+  { id: "c2-44", cat: 2, files: ["assets/ograde%20i%20kapije/469323037_122105955638657079_4418306640374604597_n.jpg"] },
+  { id: "c3-0", cat: 3, files: ["assets/ostalo/a1.jpg"] },
+  { id: "c3-1", cat: 3, files: ["assets/ostalo/b1.jpg", "assets/ostalo/b2.jpg", "assets/ostalo/b3.jpg"] },
+  { id: "c3-2", cat: 3, files: ["assets/ostalo/c1.jpg"] },
+  { id: "c3-3", cat: 3, files: ["assets/ostalo/d1.jpg", "assets/ostalo/d2.jpg"] },
+  { id: "c3-4", cat: 3, files: ["assets/ostalo/e1.jpg"] },
+  { id: "c3-5", cat: 3, files: ["assets/ostalo/f1.jpg"] },
+  { id: "c3-6", cat: 3, files: ["assets/ostalo/g1.jpg", "assets/ostalo/g2.jpg"] },
+  { id: "c3-7", cat: 3, files: ["assets/ostalo/h1.jpg"] },
+  { id: "c3-8", cat: 3, files: ["assets/ostalo/i1.jpg", "assets/ostalo/i2.jpg"] },
+  { id: "c3-9", cat: 3, files: ["assets/ostalo/j1.jpg", "assets/ostalo/j2.jpg"] },
+  { id: "c3-10", cat: 3, files: ["assets/ostalo/l1.jpg", "assets/ostalo/l2.jpg"] },
+  { id: "c3-11", cat: 3, files: ["assets/ostalo/m1.jpg"] },
+  { id: "c3-12", cat: 3, files: ["assets/ostalo/n1.jpg"] },
+  { id: "c3-13", cat: 3, files: ["assets/ostalo/o1.jpg"] },
+  { id: "c3-14", cat: 3, files: ["assets/ostalo/p1.jpg"] },
+  { id: "c3-15", cat: 3, files: ["assets/ostalo/r1.jpg", "assets/ostalo/r2.jpg"] },
+  { id: "c3-16", cat: 3, files: ["assets/ostalo/s1.jpg", "assets/ostalo/s2.jpg"] },
+  { id: "c3-17", cat: 3, files: ["assets/ostalo/t1.jpg"] },
+  { id: "c3-18", cat: 3, files: ["assets/ostalo/u1.jpg", "assets/ostalo/u2.jpg", "assets/ostalo/u3.jpg", "assets/ostalo/u4.jpg", "assets/ostalo/u5.jpg"] },
+  { id: "c3-19", cat: 3, files: ["assets/ostalo/v1.jpg"] },
+  { id: "c3-20", cat: 3, files: ["assets/ostalo/w1.jpg", "assets/ostalo/w2.jpg"] },
+  { id: "c3-21", cat: 3, files: ["assets/ostalo/y1.jpg", "assets/ostalo/y2.jpg", "assets/ostalo/y3.jpg"] },
+  { id: "c3-22", cat: 3, files: ["assets/ostalo/469116050_122106018608657079_418869945797526415_n.jpg"] },
+  { id: "c3-23", cat: 3, files: ["assets/ostalo/469366147_122106020702657079_8332281878364484381_n.jpg"] },
+  { id: "c3-24", cat: 3, files: ["assets/ostalo/469440053_122106022754657079_3243673968056838692_n.jpg"] },
+  { id: "c3-25", cat: 3, files: ["assets/ostalo/469783291_122105955554657079_6833648223433929819_n.jpg"] },
+];
+const slotId = (p, i) => `rogan-${p.id}-${i}`;
+
+class Component extends DCLogic {
+  state = { lang: 'sr', open: null, idx: 0 };
+  componentDidMount() {
+    this.onKey = e => {
+      if (!this.state.open) return;
+      if (e.key === 'Escape') this.setState({ open: null });
+      if (e.key === 'ArrowRight') this.step(1);
+      if (e.key === 'ArrowLeft') this.step(-1);
+    };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); }
+  step(d) {
+    const p = this.state.open; if (!p) return;
+    const n = p.files.length;
+    this.setState(s => ({ idx: (s.idx + d + n) % n }));
+  }
+  renderVals() {
+    const { lang, open, idx } = this.state;
+    const t = T[lang];
+    const on = '#ebeae6', off = '#7d8086', acc = 'oklch(0.8 0.13 80)';
+    const groups = t.cats.map((label, c) => {
+      const items = PROJECTS.filter(p => p.cat === c);
+      return {
+        label, n: String(c + 1).padStart(2, '0'),
+        items: items.map(p => ({
+          cover: slotId(p, 0), src: p.files[0], ph: `${label} · 1/${p.files.length}`, count: t.photos(p.files.length),
+          open: () => this.setState({ open: p, idx: 0 })
+        }))
+      };
+    });
+    return {
+      t,
+      setSr: () => this.setState({ lang: 'sr' }), setEn: () => this.setState({ lang: 'en' }),
+      srFg: lang === 'sr' ? on : off, srLine: lang === 'sr' ? acc : 'transparent',
+      enFg: lang === 'en' ? on : off, enLine: lang === 'en' ? acc : 'transparent',
+      services: t.services,
+      groups,
+      company: [
+        'DUŠAN ROGAN PR BRAVARSKA RADNJA BRAVARIJA ROGAN PANČEVO',
+        'Fruškogorska 11, 26101 Pančevo', '115679855', '68549957', t.act,
+        '265-6510310002794-22', 'Raiffeisen banka A.D. Beograd'
+      ].map((v, i) => ({ k: t.keys[i], v })),
+      lbOpen: !!open,
+      lbTitle: open ? t.cats[open.cat] : '',
+      lbCounter: open ? `${idx + 1} / ${open.files.length}` : '',
+      lbPhotos: open ? open.files.map((f, i) => ({
+        id: slotId(open, i), src: f, ph: `${t.cats[open.cat]} · ${i + 1}/${open.files.length}`, display: i === idx ? 'block' : 'none'
+      })) : [],
+      close: () => this.setState({ open: null }),
+      prev: () => this.step(-1), next: () => this.step(1)
+    };
+  }
+}
+</script>
+</body>
+</html>
