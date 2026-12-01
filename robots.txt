@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://branislava.github.io/BravarijaRogan/sitemap.xml
+Sitemap: https://bravarijarogan.rs/sitemap.xml
