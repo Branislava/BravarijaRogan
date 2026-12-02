@@ -114,6 +114,9 @@ a:hover{color:oklch(0.8 0.13 80)}
             </div>
           </sc-for>
         </div>
+        <sc-if value="{{ g.showMore }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ g.expand }}" style="align-self:center;margin-top:4px;padding:14px 28px;border:1px solid #5a5e64;background:transparent;color:#ebeae6;cursor:pointer;font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.06em" style-hover="border-color:oklch(0.8 0.13 80);color:oklch(0.8 0.13 80)">{{ g.moreLabel }}</button>
+        </sc-if>
       </div>
     </sc-for>
   </div>
@@ -289,9 +292,10 @@ const PROJECTS = [
   { id: "c3-25", cat: 3, files: ["assets/ostalo/469783291_122105955554657079_6833648223433929819_n.jpg"] },
 ];
 const slotId = (p, i) => `rogan-${p.id}-${i}`;
+const PAGE_SIZE = 5;
 
 class Component extends DCLogic {
-  state = { lang: 'sr', open: null, idx: 0 };
+  state = { lang: 'sr', open: null, idx: 0, expanded: {} };
   componentDidMount() {
     this.onKey = e => {
       if (!this.state.open) return;
@@ -308,17 +312,22 @@ class Component extends DCLogic {
     this.setState(s => ({ idx: (s.idx + d + n) % n }));
   }
   renderVals() {
-    const { lang, open, idx } = this.state;
+    const { lang, open, idx, expanded } = this.state;
     const t = T[lang];
     const on = '#ebeae6', off = '#7d8086', acc = 'oklch(0.8 0.13 80)';
     const groups = t.cats.map((label, c) => {
       const items = PROJECTS.filter(p => p.cat === c);
+      const visible = expanded[c] ? items : items.slice(0, PAGE_SIZE);
+      const remaining = items.length - visible.length;
       return {
         label, n: String(c + 1).padStart(2, '0'),
-        items: items.map(p => ({
+        items: visible.map(p => ({
           cover: slotId(p, 0), src: p.files[0], ph: `${label} · 1/${p.files.length}`, count: t.photos(p.files.length),
           open: () => this.setState({ open: p, idx: 0 })
-        }))
+        })),
+        showMore: remaining > 0,
+        moreLabel: lang === 'sr' ? `Prikaži još (${remaining})` : `Show more (${remaining})`,
+        expand: () => this.setState(s => ({ expanded: { ...s.expanded, [c]: true } }))
       };
     });
     return {
